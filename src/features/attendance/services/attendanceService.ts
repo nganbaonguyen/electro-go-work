@@ -1,7 +1,7 @@
 import {config} from '../../../config/env';
 import {http} from '../../../services/api/httpClient';
 import {delay} from '../../../shared/utils/delay';
-import {MOCK_HISTORY} from '../data/mockHistory';
+import {buildMockHistory} from '../data/mockHistory';
 import {AttendanceRecord, CheckType} from '../types';
 
 /**
@@ -10,7 +10,7 @@ import {AttendanceRecord, CheckType} from '../types';
  */
 export async function fetchHistory(limit?: number): Promise<AttendanceRecord[]> {
   const all = config.useMock
-    ? await delay(MOCK_HISTORY)
+    ? await delay(buildMockHistory())
     : await http.get<AttendanceRecord[]>('/attendance/history');
   return limit ? all.slice(0, limit) : all;
 }
